@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulador de Máquina de Turing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <symbol id="hrt" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></symbol>
+    <symbol id="isl" viewBox="0 0 160 125"><polygon points="12,52 148,52 122,98 98,90 80,122 60,94 40,100" fill="#8a7858"/><polygon points="60,94 80,122 98,90 80,70" fill="#6f5f45"/><path d="M80 62 v22" stroke="#9fd6ee" stroke-width="3" opacity=".7"/><ellipse cx="80" cy="50" rx="70" ry="14" fill="#6fbf5a"/><ellipse cx="80" cy="46" rx="62" ry="9" fill="#8fd674"/><rect x="104" y="22" width="5" height="22" fill="#6b4a2b"/><circle cx="106" cy="18" r="12" fill="#3f9a4f"/><circle cx="98" cy="24" r="8" fill="#4fae5f"/><rect x="44" y="30" width="22" height="16" fill="#f3e6c4"/><polygon points="40,31 55,18 70,31" fill="#c2553d"/></symbol>
+  </defs></svg>
+  <svg class="isl a" viewBox="0 0 160 125"><use href="#isl"/></svg>
+  <svg class="isl b" viewBox="0 0 160 125"><use href="#isl"/></svg>
+  <svg class="isl c" viewBox="0 0 160 125"><use href="#isl"/></svg>
+  <span class="spk" style="left:18%;top:9%">✦</span><span class="spk" style="left:72%;top:6%;animation-delay:-1s">✧</span><span class="spk" style="left:90%;top:30%;animation-delay:-2s">✦</span><span class="spk" style="left:6%;top:44%;animation-delay:-.5s">✧</span><span class="spk" style="left:48%;top:22%;animation-delay:-1.6s">✦</span><span class="spk" style="left:84%;top:68%;animation-delay:-2.4s">✧</span><span class="spk" style="left:30%;top:88%;animation-delay:-.8s">✦</span><span class="spk" style="left:60%;top:92%;animation-delay:-2.8s">✧</span>
+</div>
+<main>
+<header class="hero">
+  <svg class="sword" id="tri" viewBox="0 0 220 70" role="img" aria-label="Símbolo dorado de tres triángulos" style="cursor:pointer"><g fill="none" stroke="#c9a24a" stroke-width="2" stroke-linecap="round"><path d="M88 40 C70 38 50 30 30 14"/><path d="M88 46 C68 46 46 40 20 30"/><path d="M88 52 C70 54 50 52 30 46"/><path d="M132 40 C150 38 170 30 190 14"/><path d="M132 46 C152 46 174 40 200 30"/><path d="M132 52 C150 54 170 52 190 46"/></g><g fill="#f0d47a" stroke="#a67c1d" stroke-width="1.5" stroke-linejoin="round"><polygon points="110,12 120,30 100,30"/><polygon points="100,32 110,50 90,50"/><polygon points="120,32 130,50 110,50"/></g></svg>
+  <h1>Simulador de Máquina de Turing</h1>
+  <div class="orn"><i></i><span>◆</span><i></i></div>
+  <p class="sub">Máquina determinista de una cinta · M = (Q, Σ, T, δ, q0, B, F)</p>
+  <div class="hearts" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#hrt"/></svg><svg viewBox="0 0 24 24"><use href="#hrt"/></svg><svg viewBox="0 0 24 24"><use href="#hrt"/></svg><svg viewBox="0 0 24 24"><use href="#hrt"/></svg><svg viewBox="0 0 24 24"><use href="#hrt"/></svg></div>
+  <button id="snd" class="snd" type="button">🔊 Sonido: activado</button>
+</header>
+
+<section class="card">
+  <h2>1. Cargar la máquina</h2>
+  <div class="row">
+    <input type="file" id="file" accept=".txt,text/plain">
+    <button id="ejemplo">Cargar ejemplo (complemento a2)</button>
+  </div>
+  <div id="msg" style="margin-top:8px"></div>
+  <div class="def" id="def" hidden style="margin-top:12px">
+    <div><strong>Definición</strong><pre id="defTxt"></pre></div>
+    <div><strong>Función δ</strong><pre id="delTxt"></pre></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Palabra de entrada y ejecución</h2>
+  <div class="row">
+    <label for="word">Palabra:</label>
+    <input type="text" id="word" value="0110" autocomplete="off" spellcheck="false">
+    <button id="load" class="p" disabled>Iniciar</button>
+    <button id="step" disabled>Paso ▶</button>
+    <button id="run" disabled>Ejecutar ⏵</button>
+    <button id="reset" disabled>Reiniciar</button>
+    <label>Velocidad <input type="range" id="speed" min="1" max="10" value="6"></label>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3. Cinta y cabezal</h2>
+  <div class="tapewrap"><div class="tape" id="tape"></div></div>
+  <div class="status">
+    <span>Estado: <strong id="st">—</strong></span>
+    <span>Posición cabezal: <strong id="pos">—</strong></span>
+    <span><svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,1 20,8 20,16 12,23 4,16 4,8"/></svg> Pasos: <strong id="n">0</strong></span>
+    <span id="res"></span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>4. Diagrama de estados</h2>
+  <div class="diag" id="diag"><span style="color:var(--mut)">Carga una máquina para ver su diagrama.</span></div>
+  <p class="note">Flecha de entrada = estado inicial · doble círculo = estado final · etiqueta <code>leer;escribir,mover</code> · el estado actual se resalta durante la ejecución.</p>
+</section>
+
+<section class="card">
+  <h2>5. Procesamiento estado por estado</h2>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>δ aplicada</th><th>Cinta (cabezal entre [ ])</th></tr></thead>
+    <tbody id="log"></tbody>
+  </table></div>
+</section>
+<footer class="foot"><div class="orn"><i></i><span>◆ ✦ ◆</span><i></i></div><p>Que la sabiduría guíe tu cinta, aventurero.</p></footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
